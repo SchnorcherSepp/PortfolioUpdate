@@ -5,10 +5,17 @@ import (
 	"strconv"
 )
 
+const (
+	//IN  = "C:\\Users\\user\\Downloads\\Regionen_(MSCI).json"
+	//OUT = "C:\\Users\\user\\Downloads\\new_Regionen_(MSCI).json"
+	IN  = "C:\\Users\\user\\Downloads\\Regionen_(MSCI)_(ex.A).json"
+	OUT = "C:\\Users\\user\\Downloads\\new_Regionen_(MSCI)_(ex.A).json"
+)
+
 func main() {
 
 	// read Portfolio Performance export
-	obj, err := loadJSON("Regionen_(MSCI).json")
+	obj, err := loadJSON(IN)
 	if err != nil {
 		panic(err)
 	}
@@ -64,7 +71,7 @@ func main() {
 	//-----------------------------------------------------------
 
 	// write new import file
-	err = writeJSON("new.json", obj)
+	err = writeJSON(OUT, obj)
 	if err != nil {
 		panic(err)
 	}

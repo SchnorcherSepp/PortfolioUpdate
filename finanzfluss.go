@@ -140,6 +140,9 @@ func countryWeighting(text string) map[string]string {
 		if key == "Tschechien" {
 			key = "Tschechische Republik"
 		}
+		if key == "Luxemburg" {
+			key = "LUX"
+		}
 
 		//fmt.Printf("%s: %f\n", key, val)  // DEBUG !!!!
 		ret[key] = value
